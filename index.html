@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>vetrex scripts</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: black;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+/* Снег */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 14px;
+    opacity: 0.8;
+    animation: fall linear infinite;
+    z-index: 0;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Santa */
+.santa {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: santaFade 2s ease forwards 1s;
+}
+
+.santa span {
+    font-size: 14px;
+    font-weight: bold;
+    animation: christmasGlow 2s infinite;
+}
+
+@keyframes christmasGlow {
+    0% { color: red; }
+    50% { color: white; }
+    100% { color: red; }
+}
+
+@keyframes santaFade {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Контент */
+.container {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 2s ease;
+}
+
+/* Заголовок */
+.title {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: white;
+    text-shadow:
+        0 0 10px #00ccff,
+        0 0 20px #00ccff,
+        0 0 40px #00ccff;
+    animation: titlePulse 3s infinite;
+}
+
+@keyframes titlePulse {
+    0% { text-shadow: 0 0 10px #00ccff; }
+    50% { text-shadow: 0 0 25px #00ccff; }
+    100% { text-shadow: 0 0 10px #00ccff; }
+}
+
+/* Кнопки */
+.button {
+    width: 85%;
+    max-width: 320px;
+    padding: 15px;
+    margin: 12px 0;
+    font-size: 18px;
+    color: white;
+    background: rgba(0,0,0,0.6);
+    border-radius: 16px;
+    border: 2px solid;
+    cursor: pointer;
+    animation: glow 3s infinite linear;
+    transition: transform 0.2s;
+}
+
+.button:active {
+    transform: scale(0.95);
+}
+
+@keyframes glow {
+    0% {
+        border-color: #00ccff;
+        box-shadow: 0 0 10px #00ccff;
+    }
+    50% {
+        border-color: #a855f7;
+        box-shadow: 0 0 18px #a855f7;
+    }
+    100% {
+        border-color: #00ccff;
+        box-shadow: 0 0 10px #00ccff;
+    }
+}
+
+/* Анимация появления */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Только для телефонов */
+@media (min-width: 768px) {
+    body::before {
+        content: "Открой сайт с телефона 📱";
+        position: fixed;
+        inset: 0;
+        background: black;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        z-index: 10;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="santa">
+    🎅
+    <span>Merry Christmas 🎁</span>
+</div>
+
+<div class="container">
+    <div class="title">vetrex scripts</div>
+
+    <button class="button" onclick="go('https://discord.gg/Gx5F6pZCw5')">Discord</button>
+    <button class="button" onclick="go('https://www.tiktok.com/@vetrex1337.dev?_r=1&_t=ZS-92Wa8W9wwYZ')">Tik Tok</button>
+    <button class="button" onclick="go('https://www.youtube.com/@Vetrex_scripts')">YouTube</button>
+</div>
+
+<script>
+/* Снег */
+const snowSymbols = ['❄','✻','✼','✽'];
+
+function createSnow() {
+    const snow = document.createElement('div');
+    snow.className = 'snowflake';
+    snow.innerText = snowSymbols[Math.floor(Math.random()*snowSymbols.length)];
+    snow.style.left = Math.random() * 100 + 'vw';
+    snow.style.fontSize = (10 + Math.random() * 14) + 'px';
+    snow.style.animationDuration = (6 + Math.random() * 6) + 's';
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 12000);
+}
+
+setInterval(createSnow, 150);
+
+/* Переходы */
+function go(url) {
+    window.location.href = url;
+}
+</script>
+
+</body>
+</html>
